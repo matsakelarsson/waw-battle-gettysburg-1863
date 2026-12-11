@@ -1,0 +1,634 @@
+id: gettysburg-1863
+name: Battle of Gettysburg
+war: american-civil-war
+step: 9
+start: "1863-07-01T05:00"
+end: "1863-07-03T20:00"
+view: { center: [-77.2355, 39.8165], size_km: [10, 8.4] }
+
+sides:
+  - { id: us, name: "Army of the Potomac (the Union)", ink: blue, polities: [united-states] }
+  - { id: cs, name: "Army of Northern Virginia (the Confederacy)", ink: slate, polities: [confederate-states] }
+
+terrain:
+  relief:
+    base_smoothing_m: 60      # keeps McPherson's two crests (300 m apart, 5-12 m) at about half; drops buildings and field banks
+    exaggeration: 2           # 100 m of relief in the view: at 2 Cemetery Ridge's 10 m swell reads and the Round Tops do not look alpine
+    contour_interval_m: 5     # 137-241 m: about 20 levels; 10 m would lose Cemetery and McPherson's ridges
+    exclude:
+@@EXCLUDES@@
+    landforms:
+      - { kind: valley, name: Railroad cut through Seminary Ridge, line: [[-77.2440, 39.8353], [-77.2462, 39.8366]], depth_m: 5, width_m: 25, source: "3DEP bare earth across the line (research/dem.mjs); Campbell 2004, p. 15", estimate: true, why: "3DEP reads 5-7 m today; the line of 1884 may have deepened it" }
+      - { kind: valley, name: Railroad cut through McPherson's Ridge, line: [[-77.2476, 39.8373], [-77.2489, 39.8381]], depth_m: 4, width_m: 25, source: "3DEP bare earth across the line (research/dem.mjs)", estimate: true, why: "Its depth in 1863 is not known" }
+      - { kind: valley, name: Railroad cut on the west crest, line: [[-77.2500, 39.8386], [-77.2516, 39.8395]], depth_m: 2, width_m: 20, source: "3DEP bare earth across the line (research/dem.mjs)", estimate: true, why: "Its depth in 1863 is not known" }
+      - { kind: bank, name: Railroad fill west of Willoughby Run, line: [[-77.2540, 39.8411], [-77.2575, 39.8431]], height_m: 3, width_m: 25, source: "Tilberg and Pfanz 1958, 10D (the fill on the Cope, Warren and Bachelder maps)", estimate: true, why: "Its height is read from today's ground" }
+  ground:
+    default: { kind: pasture, text: "Small fenced fields of corn, oats, wheat, hay and pasture, 5 to 15 acres each: open going, broken every 100-300 m by a worm or post and rail fence. Wheat was ripe and being cut, the corn young, the hay mostly made.", source: "Gettysburg landscape CLI 2025, p. 25 (the crop mix of a farm); the 1863 fences (fenall63)", estimate: true, why: "Which field held which crop is known only for a few" }
+    areas:
+@@AREAS@@
+  features:
+@@FEATURES@@
+    - { kind: earthwork, name: Railroad cut, aliases: ["railroad cut", "the cut"], lines: [[[-77.2440, 39.8353], [-77.2462, 39.8366]], [[-77.2476, 39.8373], [-77.2489, 39.8381]], [[-77.2500, 39.8386], [-77.2516, 39.8395]]], text: "Three cuts of the unfinished railroad through the ridges west of the town. In the middle one, through McPherson's east crest, Davis's Mississippians took cover on 1 July and were trapped: 'a railroad cut … from which they opened a murderous fire upon us' (Dawes, OR 27.1, p. 276).", source: "Campbell 2004, p. 15; 3DEP bare earth (research/dem.mjs)" }
+    - { kind: square, name: The Diamond, polygon: [[-77.23155, 39.83070], [-77.23070, 39.83070], [-77.23070, 39.83112], [-77.23155, 39.83112]], text: "The town's square, where ten roads met: today's Lincoln Square.", source: "Campbell 2004, pp. 15-16; street63 (NPS GIS)" }
+    - { kind: church, name: Lutheran Theological Seminary, aliases: ["the Seminary", "Seminary"], at: [-77.2442, 39.8317], text: "The Seminary's building of 1832 (the Old Dorm), with its cupola, on the ridge named after it: the Union lookout on the morning of 1 July and its last stand west of the town; a hospital after.", source: "Tilberg and Pfanz 1958; topography.md 8" }
+    - { kind: church, name: Pennsylvania College, at: [-77.23428, 39.83498], text: "Pennsylvania Hall (1837) of the college, north of the town. Michael Jacobs, its professor of mathematics, kept the weather through the battle.", source: "Tilberg and Pfanz 1958; time-of-day.md 5" }
+    - { kind: church, name: Christ Lutheran Church, named: false, at: [-77.23205, 39.83207], text: "A hospital from 1 July.", source: "Tilberg and Pfanz 1958" }
+    - { kind: church, name: Adams County Courthouse, named: false, at: [-77.23250, 39.82990], text: "The courthouse of 1859, a hospital.", source: "Tilberg and Pfanz 1958" }
+    - { kind: building, name: Gettysburg depot, aliases: ["depot"], polygon: [[-77.23095, 39.83195], [-77.23065, 39.83195], [-77.23065, 39.83215], [-77.23095, 39.83215]], text: "The station of the Gettysburg Railroad (1858) on Carlisle Street.", source: "Campbell 2004, p. 15; OpenStreetMap way 453171438" }
+    - { kind: building, name: Evergreen Cemetery gatehouse, aliases: ["gatehouse"], polygon: [[-77.22945, 39.82070], [-77.22920, 39.82070], [-77.22920, 39.82085], [-77.22945, 39.82085]], text: "The cemetery's brick gatehouse of 1855.", source: "Tilberg and Pfanz 1958; topography.md 2" }
+    - { kind: building, name: Thompson house, aliases: ["Lee's headquarters"], polygon: [[-77.24520, 39.83488], [-77.24496, 39.83488], [-77.24496, 39.83500], [-77.24520, 39.83500]], text: "Mary Thompson's stone house on the Chambersburg pike, by which Lee kept his headquarters.", source: "Stone Sentinels, 'Thompson House – Lee's HQ'" }
+    - { kind: building, name: Leister house, aliases: ["Meade's headquarters"], polygon: [[-77.23222, 39.81444], [-77.23198, 39.81444], [-77.23198, 39.81456], [-77.23222, 39.81456]], text: "Lydia Leister's small farmhouse on the Taneytown road, Meade's headquarters on 2-3 July. The cannonade of 3 July killed sixteen horses round it.", source: "Wikipedia, 'George Meade'; topography.md 8" }
+    - { kind: building, name: McPherson barn, aliases: ["McPherson farm", "McPherson's barn"], polygon: [[-77.25142, 39.83693], [-77.25118, 39.83693], [-77.25118, 39.83707], [-77.25142, 39.83707]], source: "Tilberg and Pfanz 1958; the barn still stands" }
+    - { kind: building, name: Codori farm, aliases: ["Codori"], polygon: [[-77.24012, 39.81124], [-77.23988, 39.81124], [-77.23988, 39.81136], [-77.24012, 39.81136]], text: "Nicholas Codori's farm on the Emmitsburg road, which the attack of 3 July passed on both sides.", source: "Tilberg and Pfanz 1958" }
+    - { kind: building, name: Trostle farm, aliases: ["Trostle"], polygon: [[-77.24222, 39.80164], [-77.24198, 39.80164], [-77.24198, 39.80176], [-77.24222, 39.80176]], text: "Abraham Trostle's farm, Sickles's headquarters on 2 July; Bigelow's battery fought in its yard.", source: "Tilberg and Pfanz 1958; OR 27.1, p. 883" }
+    - { kind: building, name: Sherfy house, polygon: [[-77.24922, 39.80374], [-77.24898, 39.80374], [-77.24898, 39.80386], [-77.24922, 39.80386]], source: "Tilberg and Pfanz 1958" }
+    - { kind: building, name: Rose farm, aliases: ["Rose farmhouse", "Rose house"], polygon: [[-77.24932, 39.79694], [-77.24908, 39.79694], [-77.24908, 39.79706], [-77.24932, 39.79706]], source: "Tilberg and Pfanz 1958" }
+    - { kind: building, name: Bryan farm, aliases: ["Bryan barn"], polygon: [[-77.23529, 39.81553], [-77.23505, 39.81553], [-77.23505, 39.81565], [-77.23529, 39.81565]], text: "Abraham Bryan's farm on Cemetery Ridge, behind Hays's wall.", source: "Tilberg and Pfanz 1958" }
+    - { kind: building, name: George Weikert farm, aliases: ["George Weikert"], polygon: [[-77.23512, 39.80181], [-77.23488, 39.80181], [-77.23488, 39.80193], [-77.23512, 39.80193]], source: "Tilberg and Pfanz 1958" }
+    - { kind: building, name: Klingel house, aliases: ["Klingel"], polygon: [[-77.24636, 39.80617], [-77.24612, 39.80617], [-77.24612, 39.80629], [-77.24636, 39.80629]], source: "Tilberg and Pfanz 1958" }
+    - { kind: building, name: Slyder farm, aliases: ["Slyder"], polygon: [[-77.24713, 39.78839], [-77.24689, 39.78839], [-77.24689, 39.78851], [-77.24713, 39.78851]], source: "Tilberg and Pfanz 1958" }
+    - { kind: building, name: Bushman farm, aliases: ["Bushman"], polygon: [[-77.25163, 39.78965], [-77.25139, 39.78965], [-77.25139, 39.78977], [-77.25163, 39.78977]], source: "Tilberg and Pfanz 1958" }
+    - { kind: building, name: McClellan house, aliases: ["the McClellan house"], polygon: [[-77.23088, 39.82326], [-77.23068, 39.82326], [-77.23068, 39.82338], [-77.23088, 39.82338]], text: "Georgia McClellan's half of a double house on Baltimore Street, between the lines; her sister Jennie Wade was killed in its kitchen on 3 July.", source: "Wikipedia, 'Jennie Wade'" }
+    - { kind: hill, name: Oak Hill, at: [-77.2432, 39.8495], text: "The north end of the ridge west of the town, open in 1863: Rodes's guns on 1 July.", source: "Copernicus GLO-30 and 3DEP: 197 m (topography.md 2)" }
+    - { kind: hill, name: Oak Ridge, at: [-77.2427, 39.8460], source: "topography.md 2" }
+    - { kind: hill, name: Barlow's Knoll, aliases: ["Blocher's Knoll"], at: [-77.2264, 39.8456], text: "Blocher's Knoll in 1863, a low rise 20 m above Rock Creek by the Harrisburg road; named after Barlow, who pushed his division onto it on 1 July.", source: "topography.md 2" }
+    - { kind: hill, name: Herr Ridge, at: [-77.2695, 39.8362], source: "topography.md 2: 188 m" }
+    - { kind: hill, name: McPherson's Ridge, at: [-77.2531, 39.8358], text: "Two low crests 300 m apart, 5-12 m above Willoughby Run.", source: "topography.md 2" }
+    - { kind: hill, name: Seminary Ridge, at: [-77.2471, 39.8190], text: "The ridge west of the town, named after the Seminary: the Confederate line on 2 and 3 July.", source: "topography.md 2" }
+    - { kind: hill, name: Warfield Ridge, at: [-77.2543, 39.7884], source: "topography.md 2" }
+    - { kind: hill, name: Cemetery Hill, at: [-77.2289, 39.8219], text: "The hill south of the town with the Evergreen Cemetery on it: where the Union army rallied on 1 July, and its centre on 2 and 3 July.", source: "topography.md 2: 188 m" }
+    - { kind: hill, name: East Cemetery Hill, at: [-77.2278, 39.8226], source: "topography.md 2" }
+    - { kind: hill, name: Cemetery Ridge, at: [-77.2330, 39.8080], text: "A broad swell running south from Cemetery Hill, only 10-13 m above the fields the attack of 3 July crossed.", source: "topography.md 2" }
+    - { kind: hill, name: Culp's Hill, at: [-77.2205, 39.8203], text: "Wooded and rocky: the Union right.", source: "topography.md 2: 192 m" }
+    - { kind: hill, name: Wolf's Hill, at: [-77.2041, 39.8179], source: "topography.md 2" }
+    - { kind: hill, name: Benner's Hill, at: [-77.2140, 39.8262], text: "Open: Latimer's guns on 2 July.", source: "topography.md 2" }
+    - { kind: hill, name: Powers Hill, at: [-77.2196, 39.8061], source: "topography.md 2" }
+    - { kind: hill, name: Little Round Top, at: [-77.2367, 39.7921], text: "Its west face open and rocky, logged before the battle; 47 m above Devil's Den.", source: "topography.md 2: 202 m; LRT CLI 2020" }
+    - { kind: hill, name: Big Round Top, at: [-77.2392, 39.7863], text: "The highest ground of the field, wooded.", source: "topography.md 2: 238 m" }
+    - { kind: hill, name: Houck's Ridge, at: [-77.2420, 39.7940], source: "topography.md 2" }
+    - { kind: hill, name: Devil's Den, at: [-77.2426, 39.7914], text: "A tumble of great boulders at the south end of Houck's Ridge.", source: "topography.md 2" }
+    - { kind: hill, name: Stony Hill, at: [-77.2453, 39.7994], source: "topography.md 2" }
+    - { kind: hill, name: Bushman's Hill, at: [-77.2466, 39.7833], source: "topography.md 2" }
+    - { kind: hill, name: McKnight's Hill, at: [-77.2247, 39.8192], source: "topography.md 2" }
+
+people:
+  - id: meade
+    name: George G. Meade
+    role: "Commander of the Army of the Potomac since 28 June. He came to the field after midnight on 1 July."
+    side: us
+    track:
+      - { t: "1863-07-02T01:00", at: [-77.2315, 39.8148] }
+      - { t: "1863-07-02T14:50", at: [-77.2315, 39.8148] }
+      - { t: "1863-07-02T15:15", at: [-77.2470, 39.8030] }
+      - { t: "1863-07-02T15:50", at: [-77.2470, 39.8030] }
+      - { t: "1863-07-02T16:20", at: [-77.2340, 39.8020] }
+      - { t: "1863-07-02T19:30", at: [-77.2340, 39.8040] }
+      - { t: "1863-07-02T20:30", at: [-77.2315, 39.8148] }
+      - { t: "1863-07-03T13:25", at: [-77.2315, 39.8148] }
+      - { t: "1863-07-03T13:45", at: [-77.2205, 39.8065] }
+      - { t: "1863-07-03T15:30", at: [-77.2205, 39.8065] }
+      - { t: "1863-07-03T15:55", at: [-77.2345, 39.8128] }
+      - { t: "1863-07-03T17:30", at: [-77.2315, 39.8148] }
+    events:
+      - { t: "1863-07-02T01:00", kind: arrives, text: "Meade reaches the field after midnight and makes his headquarters at the Leister house (OR 27.1, p. 115)." }
+      - { t: "1863-07-02T15:15", kind: action, text: "He rides to Sickles at the Peach Orchard: 'I was explaining to him that he was too far in advance … when the enemy opened on him' (OR 27.1, p. 116)." }
+      - { t: "1863-07-02T21:00", kind: action, text: "In the Leister house his corps commanders agree to stay and wait one more day." }
+      - { t: "1863-07-03T13:30", kind: action, text: "The cannonade falls round the Leister house; he and his staff move to Powers Hill." }
+      - { t: "1863-07-03T15:55", kind: action, text: "He comes up to the crest as the attack is beaten off (where he stood then is argued: Cemetery Ridge in Haskell's account, Little Round Top in others)." }
+  - id: hancock
+    name: Winfield S. Hancock
+    role: "II Corps. On 1 July Meade sent him ahead to take command of the field."
+    side: us
+    track:
+      - { t: "1863-07-01T16:30", at: [-77.2298, 39.8212] }
+      - { t: "1863-07-01T20:00", at: [-77.2298, 39.8212] }
+      - { t: "1863-07-02T07:00", at: [-77.2335, 39.8115] }
+      - { t: "1863-07-02T18:40", at: [-77.2335, 39.8100] }
+      - { t: "1863-07-02T18:45", with: us-willard }
+      - { t: "1863-07-02T19:00", at: [-77.2370, 39.8075] }
+      - { t: "1863-07-02T19:40", at: [-77.2340, 39.8100] }
+      - { t: "1863-07-03T13:10", at: [-77.2345, 39.8120] }
+      - { t: "1863-07-03T14:30", at: [-77.2348, 39.8085] }
+      - { t: "1863-07-03T15:30", at: [-77.2366, 39.8092] }
+      - { t: "1863-07-03T16:30", at: [-77.2366, 39.8092] }
+    events:
+      - { t: "1863-07-01T16:30", kind: arrives, text: "He comes to Cemetery Hill as the I and XI Corps stream back through the town, and judges it the place to fight: 'I select this as the battle-field' (in modern accounts). His own dispatch puts him there about 4.25 (OR 27.1, p. 366); his report says 3 p.m." }
+      - { t: "1863-07-02T18:45", kind: action, text: "He leads Willard's brigade against Barksdale, then sends the 1st Minnesota at Wilcox's Alabamians: 'Advance, Colonel, and take those colors!' (in modern accounts)." }
+      - { t: "1863-07-03T13:10", kind: action, text: "He rides the length of his line in the cannonade, and orders his own guns to answer it." }
+      - { t: "1863-07-03T15:30", kind: wounded, at: [-77.2366, 39.8092], text: "Hit near Stannard's Vermonters by a bullet through the pommel of his saddle, which drives wood and a bent nail into his thigh. He will not be carried off until the attack is beaten." }
+  - id: reynolds
+    name: John F. Reynolds
+    role: "I Corps, commanding the left wing of the army (the I, III and XI Corps and Buford's cavalry)."
+    side: us
+    track:
+      - { t: "1863-07-01T09:45", at: [-77.2440, 39.8320] }
+      - { t: "1863-07-01T10:05", with: us-iron }
+      - { t: "1863-07-01T10:15", at: [-77.2502, 39.8343] }
+    events:
+      - { t: "1863-07-01T09:45", kind: arrives, text: "He rides ahead of the I Corps and meets Buford by the Seminary (where they met is the usual telling)." }
+      - { t: "1863-07-01T10:15", kind: killed, at: [-77.2502, 39.8343], text: "Shot from his horse at the east edge of Herbst's woods while urging the Iron Brigade in: 'Forward men! Forward for God's sake'. Wadsworth's report has about 10.15; other accounts 10.40-10.50, and some put him on the west crest." }
+  - id: buford
+    name: John Buford
+    role: "1st Cavalry Division. He held the ground west of the town until the infantry came."
+    side: us
+    track:
+      - { t: "1863-07-01T05:00", at: [-77.2442, 39.8317] }
+      - { t: "1863-07-01T07:45", at: [-77.2515, 39.8345] }
+      - { t: "1863-07-01T09:30", at: [-77.2442, 39.8317] }
+      - { t: "1863-07-01T11:00", at: [-77.2465, 39.8275] }
+      - { t: "1863-07-01T16:40", at: [-77.2375, 39.8178] }
+      - { t: "1863-07-02T11:30", at: [-77.2375, 39.8178] }
+    events:
+      - { t: "1863-07-01T09:30", kind: action, text: "He watches from the Seminary cupola for the infantry (the usual telling; not in the texts of 1863)." }
+      - { t: "1863-07-02T11:30", kind: leaves, text: "Most of his division leaves for Westminster to refit, uncovering the army's left." }
+  - id: howard
+    name: Oliver O. Howard
+    role: "XI Corps; in command of the field on 1 July after Reynolds fell."
+    side: us
+    track:
+      - { t: "1863-07-01T11:30", at: [-77.2318, 39.8308] }
+      - { t: "1863-07-01T12:15", at: [-77.2293, 39.8210] }
+      - { t: "1863-07-03T20:00", at: [-77.2293, 39.8210] }
+    events:
+      - { t: "1863-07-01T11:30", kind: command, text: "From a high building in the town he studies the ground, and about 11.30 hears that Reynolds is dead: 'I assumed command of the left wing' (OR 27.1, p. 702). He keeps von Steinwehr's division on Cemetery Hill as a rallying point and sets up his headquarters there. (In his later recollection the roof was the Fahnestock store's.)" }
+  - id: sickles
+    name: Daniel E. Sickles
+    role: "III Corps. On 2 July he moved it forward from the line Meade had given him to the Peach Orchard."
+    side: us
+    track:
+      - { t: "1863-07-01T19:00", at: [-77.2360, 39.8020] }
+      - { t: "1863-07-02T15:00", at: [-77.2360, 39.8020] }
+      - { t: "1863-07-02T15:30", at: [-77.2423, 39.8019] }
+      - { t: "1863-07-02T18:20", at: [-77.2423, 39.8019] }
+    events:
+      - { t: "1863-07-02T18:20", kind: wounded, at: [-77.2423, 39.8019], text: "A cannonball shatters his right leg near the Trostle farm; he is carried off smoking a cigar, and the leg is taken off that evening. Birney: 'At 6 o'clock I found Major-General Sickles seriously wounded' (OR 27.1, p. 483)." }
+      - { t: "1863-07-02T18:40", kind: leaves, text: "Carried to the III Corps hospital on the Taneytown road." }
+  - id: warren
+    name: Gouverneur K. Warren
+    role: "Meade's chief engineer."
+    side: us
+    track:
+      - { t: "1863-07-01T17:30", at: [-77.2300, 39.8212] }
+      - { t: "1863-07-02T07:00", at: [-77.2318, 39.8150] }
+      - { t: "1863-07-02T15:50", at: [-77.2318, 39.8150] }
+      - { t: "1863-07-02T16:15", at: [-77.2367, 39.7923] }
+      - { t: "1863-07-02T19:30", at: [-77.2367, 39.7923] }
+      - { t: "1863-07-02T20:15", at: [-77.2318, 39.8150] }
+    events:
+      - { t: "1863-07-02T16:15", kind: action, at: [-77.2367, 39.7923], text: "On Little Round Top he finds only a signal station, sees Hood's lines beyond, and sends for troops: Vincent's brigade, then Weed's brigade and Hazlett's battery come up. He left no report." }
+  - id: vincent
+    name: Strong Vincent
+    role: "3rd Brigade, 1st Division, V Corps."
+    side: us
+    track:
+      - { t: "1863-07-02T07:00", with: us-vincent }
+      - { t: "1863-07-02T18:00", at: [-77.2376, 39.7915] }
+    events:
+      - { t: "1863-07-02T16:25", kind: action, text: "Met by Warren's staff officer, he takes his brigade to the hill without waiting for orders and puts it on the south spur." }
+      - { t: "1863-07-02T18:00", kind: wounded, at: [-77.2376, 39.7915], text: "Mortally wounded rallying the 16th Michigan against a Texan charge. He dies on 7 July." }
+      - { t: "1863-07-02T18:10", kind: leaves, text: "Carried off the hill." }
+  - id: chamberlain
+    name: Joshua L. Chamberlain
+    role: "Colonel of the 20th Maine, at the left end of the Union army on 2 July."
+    side: us
+    track:
+      - { t: "1863-07-02T07:00", with: us-20me }
+    events:
+      - { t: "1863-07-02T18:15", kind: action, text: "Out of ammunition, he orders the bayonet charge: the line swings down the slope like a door and takes many of the 15th Alabama. Medal of Honor thirty years later." }
+  - id: hunt
+    name: Henry J. Hunt
+    role: "Chief of artillery of the Army of the Potomac."
+    side: us
+    track:
+      - { t: "1863-07-02T07:00", at: [-77.2318, 39.8150] }
+      - { t: "1863-07-02T15:30", at: [-77.2470, 39.8035] }
+      - { t: "1863-07-02T18:30", at: [-77.2368, 39.8025] }
+      - { t: "1863-07-02T20:30", at: [-77.2318, 39.8150] }
+      - { t: "1863-07-03T05:00", at: [-77.2215, 39.8188] }
+      - { t: "1863-07-03T10:30", at: [-77.2348, 39.8112] }
+      - { t: "1863-07-03T12:45", at: [-77.2367, 39.7925] }
+      - { t: "1863-07-03T13:45", at: [-77.2275, 39.8030] }
+      - { t: "1863-07-03T14:30", at: [-77.2362, 39.8032] }
+      - { t: "1863-07-03T15:30", at: [-77.2350, 39.8120] }
+    events:
+      - { t: "1863-07-03T10:30", kind: action, text: "'Between 10 and 11 a. m., everything looking favorable at Culp's Hill, I crossed over to Cemetery Ridge' (Hunt, B&L 3)." }
+      - { t: "1863-07-03T14:30", kind: action, text: "'finding our ammunition running low … I directed that the fire should be gradually stopped' (OR 27.1, p. 239), to save it for the infantry." }
+  - id: cushing
+    name: Alonzo H. Cushing
+    role: "Lieutenant, Battery A, 4th US Artillery, by the Angle. He was 22."
+    side: us
+    track:
+      - { t: "1863-07-03T08:00", with: us-cushing }
+      - { t: "1863-07-03T15:25", at: [-77.2361, 39.8133] }
+    events:
+      - { t: "1863-07-03T15:00", kind: wounded, text: "Wounded in the shoulder and abdomen, he keeps command and runs his last guns down to the wall." }
+      - { t: "1863-07-03T15:25", kind: killed, at: [-77.2361, 39.8133], text: "Shot through the mouth at his guns as Pickett's men reach the wall. Medal of Honor, 2014." }
+  - id: burns
+    name: John L. Burns
+    role: "A townsman of 69 who took his musket and went out to fight."
+    side: us
+    track:
+      - { t: "1863-07-01T11:30", at: [-77.2345, 39.8306] }
+      - { t: "1863-07-01T12:00", at: [-77.2500, 39.8335] }
+      - { t: "1863-07-01T15:30", at: [-77.2504, 39.8335] }
+    events:
+      - { t: "1863-07-01T12:00", kind: arrives, text: "Sent into Herbst's woods by the 150th Pennsylvania's colonel, he fights with the 7th Wisconsin and then the 24th Michigan through the afternoon." }
+      - { t: "1863-07-01T15:30", kind: wounded, at: [-77.2504, 39.8335], text: "Wounded several times (the number differs by account) as the Iron Brigade is driven back. He lives, and meets Lincoln in November." }
+      - { t: "1863-07-01T15:40", kind: leaves, text: "Left on the field; later home on Chambersburg Street." }
+  - id: wade
+    name: Jennie Wade
+    role: "Mary Virginia Wade, 20, at her sister's house on Baltimore Street, between the lines."
+    side: us
+    track:
+      - { t: "1863-07-01T05:00", at: [-77.23078, 39.82332] }
+    events:
+      - { t: "1863-07-03T08:00", kind: killed, at: [-77.23078, 39.82332], text: "A bullet comes through two doors as she kneads dough in the kitchen, killing her at once: the only townsperson killed directly in the battle. More than 150 bullets hit the house." }
+  - id: lee
+    name: Robert E. Lee
+    role: "Commander of the Army of Northern Virginia."
+    side: cs
+    track:
+      - { t: "1863-07-01T14:30", at: [-77.2660, 39.8385] }
+      - { t: "1863-07-01T16:45", at: [-77.2453, 39.8353] }
+      - { t: "1863-07-02T09:00", at: [-77.2453, 39.8353] }
+      - { t: "1863-07-02T09:40", at: [-77.2330, 39.8395] }
+      - { t: "1863-07-02T11:00", at: [-77.2453, 39.8353] }
+      - { t: "1863-07-02T15:30", at: [-77.2478, 39.8185] }
+      - { t: "1863-07-02T21:00", at: [-77.2453, 39.8353] }
+      - { t: "1863-07-03T05:00", at: [-77.2560, 39.8120] }
+      - { t: "1863-07-03T11:30", at: [-77.2488, 39.8180] }
+      - { t: "1863-07-03T15:50", at: [-77.2485, 39.8090] }
+      - { t: "1863-07-03T18:00", at: [-77.2453, 39.8353] }
+    events:
+      - { t: "1863-07-01T14:30", kind: arrives, text: "He comes from Cashtown as Rodes's men are attacking, and lets Hill go on (in modern accounts)." }
+      - { t: "1863-07-01T17:00", kind: action, text: "He sends Ewell word to take Cemetery Hill 'if he found it practicable', but to avoid a general battle until the army is up (OR 27.2, p. 318)." }
+      - { t: "1863-07-03T05:00", kind: action, text: "Around sunrise he joins Longstreet and insists on the attack." }
+      - { t: "1863-07-03T15:50", kind: action, text: "He rides out among the men coming back, and speaks to Kemper on his stretcher." }
+  - id: longstreet
+    name: James Longstreet
+    role: "First Corps."
+    side: cs
+    track:
+      - { t: "1863-07-01T16:30", at: [-77.2450, 39.8345] }
+      - { t: "1863-07-02T11:00", at: [-77.2690, 39.8150] }
+      - { t: "1863-07-02T15:30", at: [-77.2575, 39.7990] }
+      - { t: "1863-07-02T18:30", with: cs-wofford }
+      - { t: "1863-07-02T19:50", at: [-77.2560, 39.8005] }
+      - { t: "1863-07-03T05:00", at: [-77.2560, 39.8120] }
+      - { t: "1863-07-03T12:00", at: [-77.2485, 39.8105] }
+      - { t: "1863-07-03T14:45", at: [-77.2492, 39.8128] }
+      - { t: "1863-07-03T17:00", at: [-77.2492, 39.8128] }
+    events:
+      - { t: "1863-07-01T16:30", kind: arrives, text: "He comes up hours ahead of his troops and meets Lee on Seminary Ridge." }
+      - { t: "1863-07-02T15:30", kind: action, text: "After the long march and countermarch to keep out of sight, his divisions reach their places: 'McLaws' division got into position opposite the enemy's left about 4 p. m.' (OR 27.2, p. 358)." }
+      - { t: "1863-07-03T14:35", kind: action, text: "Pickett reads him Alexander's first note and asks, 'General, shall I advance?' Longstreet stands silent; then he rides out to Alexander on the left of the guns (Alexander, Memoirs, pp. 423-424). The map's times for the notes follow the Union reports, in which the fire stops about 2.30 (E8)." }
+  - id: ewell
+    name: Richard S. Ewell
+    role: "Second Corps."
+    side: cs
+    track:
+      - { t: "1863-07-01T13:30", at: [-77.2440, 39.8515] }
+      - { t: "1863-07-01T17:00", at: [-77.2311, 39.8312] }
+      - { t: "1863-07-02T08:00", at: [-77.2300, 39.8365] }
+      - { t: "1863-07-03T20:00", at: [-77.2300, 39.8365] }
+    events:
+      - { t: "1863-07-01T17:00", kind: action, text: "In the town, he decides not to attack Cemetery Hill: his men are tired and scattered, Johnson not yet up, and the hill strong (OR 27.2, p. 445)." }
+  - id: aphill
+    name: Ambrose P. Hill
+    role: "Third Corps. Ill on 1 July."
+    side: cs
+    track:
+      - { t: "1863-07-01T13:30", at: [-77.2665, 39.8370] }
+      - { t: "1863-07-02T08:00", at: [-77.2475, 39.8240] }
+      - { t: "1863-07-03T20:00", at: [-77.2475, 39.8240] }
+  - id: heth
+    name: Henry Heth
+    role: "Division, Third Corps: the first Confederate infantry on the field."
+    side: cs
+    track:
+      - { t: "1863-07-01T07:30", at: [-77.2730, 39.8405] }
+      - { t: "1863-07-01T09:30", at: [-77.2660, 39.8380] }
+      - { t: "1863-07-01T14:30", at: [-77.2610, 39.8350] }
+      - { t: "1863-07-01T15:00", at: [-77.2585, 39.8345] }
+    events:
+      - { t: "1863-07-01T07:30", kind: action, text: "His division marched from Cashtown 'at 5 a. m.' (OR 27.2, p. 637)." }
+      - { t: "1863-07-01T15:00", kind: wounded, at: [-77.2585, 39.8345], text: "A bullet strikes his head; paper stuffed into his new hat saves him. He is out of the battle, and Pettigrew takes the division." }
+      - { t: "1863-07-01T15:10", kind: leaves, text: "Carried to the rear, unconscious." }
+  - id: early
+    name: Jubal A. Early
+    role: "Division, Second Corps."
+    side: cs
+    track:
+      - { t: "1863-07-01T14:40", at: [-77.2200, 39.8530] }
+      - { t: "1863-07-01T16:00", at: [-77.2260, 39.8400] }
+      - { t: "1863-07-01T17:00", at: [-77.2290, 39.8300] }
+      - { t: "1863-07-03T20:00", at: [-77.2290, 39.8300] }
+  - id: gordon
+    name: John B. Gordon
+    role: "Georgia brigade, Early's division."
+    side: cs
+    track:
+      - { t: "1863-07-01T14:40", with: cs-gordon }
+    events:
+      - { t: "1863-07-01T15:30", kind: action, text: "His Georgians drive the XI Corps off Barlow's Knoll. By Gordon's later account he stopped to help the wounded Barlow." }
+  - id: hood
+    name: John Bell Hood
+    role: "Division, First Corps."
+    side: cs
+    track:
+      - { t: "1863-07-02T14:30", with: cs-robertson }
+      - { t: "1863-07-02T16:40", at: [-77.2499, 39.7922] }
+    events:
+      - { t: "1863-07-02T16:30", kind: action, text: "He had asked Longstreet to let him go round Round Top instead, and been refused. 'Fix bayonets, my brave Texans!' (in modern accounts)." }
+      - { t: "1863-07-02T16:40", kind: wounded, at: [-77.2499, 39.7922], text: "A shell bursting overhead wrecks his left arm minutes into the attack (on Slyder's lane in one account, by the Bushman house in others). Law takes the division." }
+      - { t: "1863-07-02T16:50", kind: leaves, text: "Carried off the field." }
+  - id: barksdale
+    name: William Barksdale
+    role: "Mississippi brigade, McLaws's division."
+    side: cs
+    track:
+      - { t: "1863-07-02T14:30", with: cs-barksdale }
+      - { t: "1863-07-02T19:00", at: [-77.2395, 39.8045] }
+    events:
+      - { t: "1863-07-02T18:00", kind: action, text: "Mounted, at the front, he leads his brigade towards the Peach Orchard." }
+      - { t: "1863-07-02T19:00", kind: wounded, at: [-77.2395, 39.8045], text: "Hit in the knee, the foot and the chest near Plum Run as Willard's New Yorkers come on, and left for dead: 'mortally wounded … while bravely leading his brigade' (Longstreet, OR 27.2, p. 362)." }
+      - { t: "1863-07-02T21:00", kind: captured, text: "Found by Union soldiers; he dies the next morning in a Union field hospital." }
+  - id: pickett
+    name: George E. Pickett
+    role: "Division, First Corps; it came up on the afternoon of 2 July and gave its name to the attack of 3 July."
+    side: cs
+    track:
+      - { t: "1863-07-02T17:00", with: cs-garnett }
+      - { t: "1863-07-03T09:00", at: [-77.2502, 39.8100] }
+      - { t: "1863-07-03T14:35", at: [-77.2485, 39.8105] }
+      - { t: "1863-07-03T15:10", at: [-77.2492, 39.8030] }
+      - { t: "1863-07-03T16:20", at: [-77.2485, 39.8085] }
+    events:
+      - { t: "1863-07-03T15:10", kind: action, text: "Division commanders led from behind: he watches the attack from a barn, by Georg's study the Wentz barn by the Peach Orchard, from which the whole advance could be seen; the Codori barn of other accounts rests on no evidence." }
+  - id: garnett
+    name: Richard B. Garnett
+    role: "Virginia brigade, Pickett's front line, left."
+    side: cs
+    track:
+      - { t: "1863-07-02T17:00", with: cs-garnett }
+      - { t: "1863-07-03T15:25", at: [-77.2372, 39.8125] }
+    events:
+      - { t: "1863-07-03T15:00", kind: action, text: "Lame from a kick, he rides into the attack, a mark for every rifle (the usual telling)." }
+      - { t: "1863-07-03T15:25", kind: killed, at: [-77.2372, 39.8125], text: "Killed near the stone wall; his body was never found." }
+  - id: kemper
+    name: James L. Kemper
+    role: "Virginia brigade, Pickett's front line, right."
+    side: cs
+    track:
+      - { t: "1863-07-02T17:00", with: cs-kemper }
+      - { t: "1863-07-03T15:30", at: [-77.2385, 39.8110] }
+      - { t: "1863-07-03T15:55", at: [-77.2482, 39.8088] }
+    events:
+      - { t: "1863-07-03T15:30", kind: wounded, at: [-77.2385, 39.8110], text: "Shot in the abdomen and thigh, taken, then carried back by Sergeant Leigh Blanton and his men to Seminary Ridge, where Lee speaks to him." }
+  - id: armistead
+    name: Lewis A. Armistead
+    role: "Virginia brigade, Pickett's second line."
+    side: cs
+    track:
+      - { t: "1863-07-02T17:00", with: cs-armistead }
+      - { t: "1863-07-03T15:35", at: [-77.2357, 39.8133] }
+    events:
+      - { t: "1863-07-03T15:00", kind: action, text: "He leads from the front, his hat on the point of his sword." }
+      - { t: "1863-07-03T15:35", kind: wounded, at: [-77.2357, 39.8133], text: "Over the wall at the Angle with about a hundred men, he falls among Cushing's guns." }
+      - { t: "1863-07-03T15:45", kind: captured, text: "Taken; he dies on 5 July in a Union hospital. Meade's dispatch names 'Brigadier-General Armistead' among the prisoners (OR 27.1, p. 74)." }
+  - id: pettigrew
+    name: J. Johnston Pettigrew
+    role: "North Carolina brigade on 1 July; Heth's division on 3 July, after Heth was wounded."
+    side: cs
+    track:
+      - { t: "1863-07-01T13:00", with: cs-pettigrew }
+      - { t: "1863-07-03T09:00", at: [-77.2530, 39.8190] }
+      - { t: "1863-07-03T15:00", at: [-77.2530, 39.8190] }
+      - { t: "1863-07-03T15:25", at: [-77.2412, 39.8155] }
+      - { t: "1863-07-03T15:45", at: [-77.2412, 39.8155] }
+      - { t: "1863-07-03T16:20", at: [-77.2530, 39.8190] }
+    events:
+      - { t: "1863-07-01T15:00", kind: command, text: "Heth is hit, and Pettigrew takes the division." }
+      - { t: "1863-07-03T15:40", kind: wounded, at: [-77.2412, 39.8155], text: "Wounded in the hand (the usual account). He is mortally wounded at Falling Waters on the retreat, ten days later." }
+  - id: trimble
+    name: Isaac R. Trimble
+    role: "In Pender's place on 3 July, with Lane's and Scales's brigades."
+    side: cs
+    track:
+      - { t: "1863-07-03T12:00", with: cs-pender-l }
+      - { t: "1863-07-03T15:45", at: [-77.2392, 39.8162] }
+    events:
+      - { t: "1863-07-03T15:45", kind: wounded, at: [-77.2392, 39.8162], text: "Hit in the leg near the Emmitsburg road; it is taken off (the usual account)." }
+      - { t: "1863-07-03T16:00", kind: captured, text: "Left behind and taken: a prisoner until 1865." }
+  - id: alexander
+    name: E. Porter Alexander
+    role: "Colonel of artillery, directing the First Corps guns on 3 July."
+    side: cs
+    track:
+      - { t: "1863-07-03T09:00", at: [-77.2490, 39.8125] }
+      - { t: "1863-07-03T17:00", at: [-77.2490, 39.8125] }
+    events:
+      - { t: "1863-07-03T13:00", kind: action, text: "'At exactly 1 o'clock by my watch the two signal-guns were heard in quick succession. In another minute every gun was at work' (B&L 3, p. 363)." }
+      - { t: "1863-07-03T14:25", kind: action, text: "To Pickett: 'If you are coming at all you must come at once, or I cannot give you proper support' (B&L 3, p. 364). His account puts this note 25 minutes after the signal guns, the next 40; the map follows the Union reports, in which the fire stops about 2.30 (E8)." }
+      - { t: "1863-07-03T14:40", kind: action, text: "The guns at the copse, where the attack was to go (he had been told it was the cemetery), limber up and are not replaced; he takes it that the enemy 'was feeling the punishment' and writes again: 'For God's sake come quick. The 18 guns have gone' (Memoirs, p. 423). Hunt had ordered the Union fire stopped to save ammunition (OR 27.1, p. 239)." }
+
+moments:
+  - t: "1863-07-01T05:00"
+    title: Two armies converge
+    body:
+      - "In June Lee took the Army of Northern Virginia north through the Shenandoah valley into Pennsylvania, his second attempt to invade the North (in modern accounts). On 28 June Lincoln replaced Hooker with George Meade. On 30 June Pettigrew's brigade saw Union cavalry at Gettysburg and turned back; John Buford's division rode into the town and spread out west and north of it."
+      - "Ten roads meet in Gettysburg, a county town of about 2,400. At 5 this morning Heth's division marches from Cashtown, eight miles west, down the Chambersburg Pike (OR 27.2, p. 637). Buford's dismounted troopers wait on McPherson's Ridge with pickets out beyond Willoughby Run."
+    view: { center: [-77.2470, 39.8360], size_km: [5, 4.2] }
+  - t: "1863-07-01T07:30"
+    title: The first shots
+    body:
+      - "About 7.30 the pickets of the 8th Illinois see Heth's column coming down the pike and open fire, about three miles west of the town (the first shot is credited to Lieutenant Marcellus Jones). Heth deploys Archer's brigade south of the pike and Davis's north of it on Herr Ridge; Calef's horse artillery answers about 8 (OR 27.1, pp. 1030-1031)."
+      - "Buford's men, about 2,750 of them, hold with carbines along the fences, falling back ridge by ridge, while he sends to Reynolds for the infantry."
+  - t: "1863-07-01T10:05"
+    title: The infantry comes up
+    body:
+      - "About 10 the head of the I Corps turns off the Emmitsburg Road and comes across the fields at the double. Cutler's brigade goes in north of the pike; the Iron Brigade, of Wisconsin, Indiana and Michigan, goes straight into Herbst's woods against Archer's Tennesseans and Alabamians coming up from Willoughby Run."
+      - "Reynolds, at the edge of the woods urging them on, is shot from his horse and killed about 10.15 (Wadsworth, OR 27.1, p. 266). Doubleday takes command."
+    view: { center: [-77.2520, 39.8360], size_km: [2.6, 2.2] }
+  - t: "1863-07-01T10:45"
+    title: Archer taken; the railroad cut
+    body:
+      - "The Iron Brigade drives Archer's men back over the run and takes hundreds of them, Archer himself among them (OR 27.1, p. 245)."
+      - "North of the pike Davis's Mississippians turn Cutler's right and send it back. Doubleday's reserve, the 6th Wisconsin with two New York regiments, charges them; they take cover in the Railroad cut and find it a trap: 'a railroad cut … from which they opened a murderous fire upon us' (Dawes, OR 27.1, p. 276). Hundreds surrender, with the colours of the 2nd Mississippi."
+  - t: "1863-07-01T11:30"
+    title: The lull
+    body:
+      - "For two hours the fight dies down. Howard of the XI Corps, on a roof in the town, learns that Reynolds is dead and takes command of the field. He keeps von Steinwehr's division on Cemetery Hill as a rallying point and sends the rest of his corps through the town to the plain north of it."
+      - "Robinson's and Rowley's divisions of the I Corps come up and lengthen the line on McPherson's Ridge and Oak Ridge. Both armies are hurrying more men towards the town."
+  - t: "1863-07-01T13:45"
+    title: Rodes from Oak Hill
+    body:
+      - "Rodes's division of Ewell's corps comes down from the north onto Oak Hill, above the right flank of the I Corps, and its guns open. Its attack goes wrong: O'Neal's brigade goes in piecemeal, and Iverson's North Carolinians march across an open field into Robinson's men behind a stone wall on Oak Ridge. 'His dead lay in a distinctly marked line of battle' (Rodes, OR 27.2, p. 553)."
+      - "The XI Corps has formed on the open plain north of the town, Barlow pushing his division forward onto a knoll by Rock Creek. About 2.30 Lee reaches the field from Cashtown and lets the attack go on."
+    view: { center: [-77.2380, 39.8440], size_km: [3.6, 3] }
+  - t: "1863-07-01T15:00"
+    title: Barlow's Knoll
+    body:
+      - "Early's division comes down the Harrisburg road onto the right of the XI Corps. Gordon's Georgians, with Doles's from the west, break Barlow's division on its knoll; Barlow is badly wounded and taken (Early, OR 27.2, pp. 468-469). The whole corps gives way towards the town."
+      - "West of the town Heth and then Pender renew the attack. Pettigrew's North Carolinians cross Willoughby Run against the Iron Brigade in Herbst's woods, and both lose heavily: the 26th North Carolina, 839 strong, has about 212 men left by evening, the 24th Michigan about four in five. Heth is wounded."
+    view: { center: [-77.2400, 39.8400], size_km: [4.4, 3.7] }
+  - t: "1863-07-01T16:00"
+    title: Through the town
+    body:
+      - "Pender's brigades break the last line at the Seminary; Wadsworth had ordered his men back at 3.45 (OR 27.1, p. 266). The I and XI Corps stream through the streets of Gettysburg to Cemetery Hill, many taken in the town: 'A very large number of prisoners were captured' (Early, OR 27.2, p. 469)."
+      - "Townspeople hide in their cellars. John Burns, a townsman of 69 who had gone out to fight beside the Iron Brigade, lies wounded west of the town."
+  - t: "1863-07-01T16:30"
+    title: Cemetery Hill
+    body:
+      - "On Cemetery Hill von Steinwehr's division and the guns stand where Howard had put them, and the broken corps rally behind them. Hancock arrives with Meade's orders to command, and he and Howard put the line together on Cemetery Hill and Culp's Hill."
+      - "Lee sends Ewell word to take the hill 'if he found it practicable'. Ewell does not: his men are tired and scattered, Johnson's division not yet up, and the hill strong (OR 27.2, pp. 318, 445). Through the evening and night the XII and III Corps come up behind the hills."
+    view: { center: [-77.2300, 39.8250], size_km: [3, 2.5] }
+  - t: "1863-07-02T07:00"
+    title: The fish-hook
+    body:
+      - "Meade reached the field after midnight. By morning his army stands in a line shaped like a fish-hook: from Culp's Hill round Cemetery Hill and south along Cemetery Ridge towards the Round Tops, with the shorter roads behind it. Greene's brigade digs in on Culp's Hill: 'By 12 o'clock we had a good cover for the men' (OR 27.1, p. 856)."
+      - "Lee decides to attack the Union left with Longstreet's two divisions, up the Emmitsburg Road, while Ewell makes a demonstration against the right, to be turned into a real attack if he sees a chance (OR 27.2, pp. 318, 446)."
+    view: { center: [-77.2330, 39.8080], size_km: [7, 5.9] }
+  - t: "1863-07-02T15:30"
+    title: Sickles moves forward
+    body:
+      - "Longstreet's divisions have marched round by a hidden road and back again to keep out of sight, and only now reach their places (OR 27.2, p. 358). Meanwhile Sickles, unhappy with the low ground he was given, has moved his III Corps half a mile forward to the higher ground of the Peach Orchard and the Emmitsburg Road, a salient open on two sides."
+      - "Meade rides out to him, and is 'explaining to him that he was too far in advance … when the enemy opened on him' (OR 27.1, p. 116)."
+    view: { center: [-77.2420, 39.7990], size_km: [3.6, 3] }
+  - t: "1863-07-02T16:30"
+    title: Hood attacks; Little Round Top
+    body:
+      - "About 4 Longstreet's guns open, and Hood's division goes in on the far right (OR 27.2, p. 319). Hood falls wounded in the first minutes; Law takes the division. Robertson's Texans and Benning's Georgians go against Ward's brigade on Houck's Ridge and Devil's Den."
+      - "On Little Round Top Warren, Meade's engineer, finds only a signal station and sends for troops. Vincent brings his brigade onto the hill's south spur minutes ahead of Law's Alabamians and Texans."
+    view: { center: [-77.2430, 39.7920], size_km: [2.8, 2.4] }
+  - t: "1863-07-02T17:00"
+    title: The 20th Maine
+    body:
+      - "At the left end of the line Colonel Chamberlain's 20th Maine, 386 men, faces Oates's 15th Alabama, which has come 'over the top of the mountain' (OR 27.2, p. 392). 'For an hour the fighting was severe' (OR 27.1, p. 624). Chamberlain stretches and bends back his line; then, out of ammunition, orders the bayonet charge that breaks the Alabamians."
+      - "Further along the hill the 44th New York, 83rd Pennsylvania and 16th Michigan hold against charge after charge. Vincent is mortally wounded; Weed and Hazlett are killed on the crest."
+    view: { center: [-77.2380, 39.7900], size_km: [1.2, 1] }
+  - t: "1863-07-02T17:45"
+    title: The Wheatfield
+    body:
+      - "Kershaw's South Carolinians come past the Rose farm: 'a large wheat-field was seen. In rear of the wheat-field … was the enemy's main line of battle, posted behind a stone wall' (OR 27.2, p. 368). Barnes's division is pulled back off Stony Hill. Caldwell's division of the II Corps sweeps through the Wheatfield, then Ayres's regulars, and each is taken in flank and driven out."
+      - "Devil's Den falls about 6. The Wheatfield changes hands again and again until evening; the low ground east of it became known as the Valley of Death."
+    view: { center: [-77.2430, 39.7970], size_km: [1.8, 1.5] }
+  - t: "1863-07-02T18:15"
+    title: Barksdale breaks the Peach Orchard
+    body:
+      - "Barksdale's Mississippians come out of the woods at the run and break the salient at the Peach Orchard; Wofford follows down the Wheatfield Road. Sickles's leg is shattered by a cannonball near the Trostle farm. Barksdale wheels north-east and takes Humphreys's division in flank as Anderson's brigades strike its front."
+      - "McGilvery puts together a line of guns along Plum Run to fill the gap until infantry can come; Bigelow's battery fights in the Trostle farmyard to buy time."
+    view: { center: [-77.2440, 39.8030], size_km: [2.4, 2] }
+  - t: "1863-07-02T19:00"
+    title: The 1st Minnesota
+    body:
+      - "Hancock leads Willard's brigade against Barksdale, who is shot down near Plum Run. Seeing Wilcox's Alabamians coming on towards an empty stretch of the ridge, he orders the only troops at hand, the 262 men of the 1st Minnesota, to charge them. They stop the Alabamians for the minutes the reserves need; about 47 come back unhurt."
+      - "Wright's Georgians reach the crest of Cemetery Ridge near the copse of trees but, unsupported, are driven off. Crawford's Pennsylvania Reserves counterattack from Little Round Top across Plum Run at dusk."
+    view: { center: [-77.2380, 39.8070], size_km: [2.2, 1.9] }
+  - t: "1863-07-02T19:30"
+    title: Culp's Hill and East Cemetery Hill
+    body:
+      - "Meade has stripped Culp's Hill to save his left, leaving Greene's New Yorkers alone in the works. Johnson attacks them about dusk: 'four distinct charges between 7 and 9.30 p. m.' (Greene, OR 27.1, p. 856). Steuart takes the empty works on the lower hill near Spangler's Spring."
+      - "A little before 8 Hays's Louisianans and Avery's North Carolinians climb East Cemetery Hill in the dusk and reach the guns. Carroll's brigade comes over from Cemetery Ridge, 'it being perfectly dark, and with no guide' (OR 27.1, p. 457), and drives them off. 'At 9.30 p. m. the old position was resumed' (Howard, OR 27.1, p. 706)."
+    view: { center: [-77.2240, 39.8200], size_km: [2.2, 1.9] }
+  - t: "1863-07-02T22:00"
+    title: Night
+    body:
+      - "The field falls quiet. In the Leister house Meade's corps commanders vote to stay and wait. Lee decides to attack again: Longstreet, with Pickett's three fresh brigades, against the left, and Ewell against Culp's Hill at the same time (OR 27.2, p. 320). Ewell sends Johnson three more brigades in the night."
+      - "The XII Corps comes back in the dark to find its works on the lower hill taken: 'I did not learn this state of affairs until nearly 12 o'clock at night' (Williams, OR 27.1, p. 775)."
+  - t: "1863-07-03T04:00"
+    title: Culp's Hill at dawn
+    body:
+      - "The Union guns open on Culp's Hill at first light, and the XII Corps goes in to take back its works. Johnson attacks too, and for seven hours the woods are full of smoke. Steuart's charge across Pardee Field fails; late in the morning the 2nd Massachusetts and 27th Indiana charge across Spangler's meadow and are cut down."
+      - "'The engagement continued until 10.30 a. m., and resulted in our regaining possession of our entire line of intrenchments' (Slocum, OR 27.1, p. 761). About 8 in the town Jennie Wade is killed in her sister's kitchen by a stray bullet."
+    view: { center: [-77.2190, 39.8180], size_km: [1.8, 1.5] }
+  - t: "1863-07-03T11:00"
+    title: The lull
+    body:
+      - "'From 11 a. m. until 1 p. m. there was an ominous stillness' (Hancock, OR 27.1, p. 371). The attack on the left has not been made, and Lee turns it on the Union centre. Pickett's three Virginia brigades form behind Seminary Ridge with Pettigrew's four on their left and Trimble's two behind them: between 10,500 and 12,500 men. Alexander masses about 75 guns from the Peach Orchard north along the ridge."
+      - "Their aim is a clump of trees on Cemetery Ridge, a mile off across open fields, where Gibbon's division waits behind a low stone wall."
+    view: { center: [-77.2420, 39.8130], size_km: [3, 2.5] }
+  - t: "1863-07-03T13:00"
+    title: The cannonade
+    body:
+      - "'At exactly 1 o'clock by my watch the two signal-guns were heard in quick succession. In another minute every gun was at work' (Alexander, B&L 3, p. 363). The Confederate guns, about 150 by Meade's count, fire for nearly two hours; much of it goes over the ridge onto the rear and the Leister house."
+      - "Hunt orders his guns to answer slowly and save ammunition; Hancock orders his own to fire. 'About 2.30 p. m., finding our ammunition running low … I directed that the fire should be gradually stopped' (Hunt, OR 27.1, p. 239). Alexander, seeing the guns at the copse limber up, writes to Pickett: 'For God's sake come quick.'"
+  - t: "1863-07-03T15:00"
+    title: Pickett's Charge
+    body:
+      - "'At 3 o'clock the enemy's line of battle left the woods in our front; moved in perfect order across the Emmitsburg road' (Webb, OR 27.1, p. 428). The lines, a mile wide, cross three-quarters of a mile of open fields. The guns on Cemetery Hill and Little Round Top and McGilvery's line take them in both flanks; at the Emmitsburg Road the fences hold them under canister."
+      - "Pickett's brigades oblique left to close on Pettigrew; Brockenbrough's Virginians on the far left break first, struck in the flank by the 8th Ohio."
+    view: { center: [-77.2410, 39.8130], size_km: [2.6, 2.2] }
+  - t: "1863-07-03T15:25"
+    title: The Angle
+    body:
+      - "At the stone wall the Philadelphia Brigade holds the Angle. Cushing, wounded, has run his last guns down to the wall and is killed there. Garnett is killed; Kemper falls badly wounded. Armistead, his hat on his sword, crosses the wall with about a hundred men and is shot down among the guns."
+      - "Stannard's Vermonters swing out and fire into Pickett's right flank; Hall's and Harrow's men close in round the copse. Hancock is wounded near the Vermonters. 'The contest raged with almost unparalleled ferocity for nearly an hour, when the enemy was routed' (Harrow, OR 27.1, p. 420)."
+    view: { center: [-77.2370, 39.8125], size_km: [0.9, 0.75] }
+  - t: "1863-07-03T16:00"
+    title: The repulse
+    body:
+      - "The survivors stream back across the fields. Of Pickett's division more than half are lost, all three brigadiers and fifteen regimental commanders among them; in all the attack cost Lee over 5,000 men in an hour. Lee rides out among them; 'It's all my fault', he is said to have told them."
+      - "Wilcox and Lang, sent forward late to cover Pickett's right, are driven back. Meade does not counterattack."
+  - t: "1863-07-03T17:15"
+    title: Farnsworth's charge
+    body:
+      - "South of Big Round Top Kilpatrick orders Farnsworth's brigade to charge Law's infantry behind stone walls by the Slyder and Bushman farms; Farnsworth is killed (OR 27.1, p. 1005). East of the town, off this map, Gregg's and Custer's cavalry had stopped Stuart's horsemen in the afternoon."
+      - "About 6 a thunderstorm comes up: 'the thunder seemed tame, after the artillery firing of the afternoon'. The battle is over. In the night Lee orders the retreat; on 4 July, in heavy rain, his wagon train of wounded starts for the Potomac."
+    view: { center: [-77.2440, 39.7900], size_km: [3, 2.5] }
+  - t: "1863-07-03T19:00"
+    title: After
+    body:
+      - "Union losses were about 23,000, Confederate between 23,000 and 28,000. On 4 July Vicksburg surrendered to Grant."
+      - "On 19 November 1863, at the dedication of the soldiers' cemetery on Cemetery Hill, Lincoln gave a speech of 271 words, calling for a 'new birth of freedom'."
+    facts:
+      - [Union, "about 94,000; 23,049 killed, wounded and missing (OR 27.1, p. 187)"]
+      - [Confederate, "about 71,700; 23,231 lost by Busey and Martin, up to 28,000 by others"]
+
+weather:
+  text: "Michael Jacobs, professor at Pennsylvania College, read his thermometer three times a day through the battle. 1 July: overcast, 72-76 °F, a gentle warm southern breeze. 2 July: covered in the morning, 'the sun shone mildly through a smoky atmosphere', clearing in the afternoon, to 81 °F. 3 July: partly cloudy and hot, 87 °F at 2 p.m., the hottest of the month; a thunderstorm nearby about 6 p.m. Rain on 4 July."
+  source: "Jacobs's register, via H. E. Jacobs 1885 (Tracey, Emerging Civil War 2023) and TeachersFirst; Jacobs 1864 (time-of-day.md 5)"
+  sun:
+    - { t: "1863-07-01T05:00", amount: 0.3 }
+    - { t: "1863-07-01T20:00", amount: 0.3 }
+    - { t: "1863-07-02T07:00", amount: 0.45 }
+    - { t: "1863-07-02T14:00", amount: 0.4 }
+    - { t: "1863-07-02T20:00", amount: 0.5 }
+    - { t: "1863-07-03T07:00", amount: 0.4 }
+    - { t: "1863-07-03T14:00", amount: 0.7 }
+    - { t: "1863-07-03T17:00", amount: 0.5 }
+    - { t: "1863-07-03T18:00", amount: 0.1 }
+    - { t: "1863-07-03T20:00", amount: 0.3 }
+  haze:
+    - { t: "1863-07-02T05:00", amount: 0.1 }
+    - { t: "1863-07-02T08:00", amount: 0.3 }
+    - { t: "1863-07-02T12:00", amount: 0.1 }
+    - { t: "1863-07-03T13:00", amount: 0.1 }
+    - { t: "1863-07-03T15:00", amount: 0.5 }
+    - { t: "1863-07-03T17:00", amount: 0.2 }
+  wind: { from: 200, kmh: 4 }
+
+notes:
+  - "The main sources are the reports in the Official Records (volume 27), written by the commanders from late July 1863 into the winter, with Battles and Leaders (1888), Alexander's memoirs, Bachelder's guide (1873) and Michael Jacobs, who watched from the town. Where they disagree the map takes the middle of independent reports and says so in the units' notes."
+  - "Time. Every watch kept its own time: the same event is put an hour or more apart in different reports (Hill has Hood attacking at 2, everyone else about 4; the cannonade of 3 July is put anywhere from noon to 2). The map keeps Gettysburg local mean time and the clock the research notes recommend. Sunrise was about 4.35 and sunset about 7.30."
+  - "Ground. Woods, orchards, fences, the town's streets and the railroad are drawn from the National Park Service's maps of the 1863 landscape (Tilberg and Pfanz 1958; Campbell 2004), not today's. Which field held which crop is known only for a few (the Wheatfield, the wheat on McPherson's Ridge and at the Bliss farm); the rest are drawn as mixed fields and pasture. The relief is today's ground, smoothed, with the railroad cuts added. Fences show when zoomed in close."
+  - "Units. Brigades and divisions are drawn with the strengths of Stone Sentinels' tables (from the Official Records), and frontages of about a third of a metre a man in two ranks. Several brigades that fought together are drawn as one block, and many positions between the moments the reports describe are sketches, marked so in their notes. Not drawn: the cavalry fight east of the town on 3 July (East Cavalry Field, off the map), Stuart's ride, and the many batteries apart from the main lines of guns."
+  - "Losses: Union 23,049 killed, wounded and missing (OR 27.1, p. 187); Confederate 20,451 in the Official Records, which the compilers called only 'approximative', 23,231 by Busey and Martin, up to 28,000 by others. The research notes in this site's source code give what each source says, marked attested or modern."
+
+sources:
+  - { title: "The War of the Rebellion: Official Records, series I, vol. 27, part 1: Union reports (1889)", url: "https://archive.org/details/warofrebellion271unit" }
+  - { title: "Official Records, series I, vol. 27, part 2: Confederate reports (1889)", url: "https://archive.org/details/warofrebellion272unit" }
+  - { title: "Battles and Leaders of the Civil War, vol. 3 (1888)", url: "https://archive.org/details/battlesleadersof03john" }
+  - { title: "E. P. Alexander, Military Memoirs of a Confederate (1907)" }
+  - { title: "M. Jacobs, Notes on the Rebel Invasion of Maryland and Pennsylvania and the Battle of Gettysburg (1864)", url: "https://archive.org/details/notesonrebelinva00jaco" }
+  - { title: "J. B. Bachelder, Gettysburg: What to See, and How to See It (1873)", url: "https://archive.org/details/gettysburgwhatto00bach" }
+  - { title: "K. R. Georg (Harrison), 'A Common Pride and Fame': the attack and repulse of Pickett's division (NPS, 1981-82)", url: "https://www.npshistory.com/publications/gett/common-pride-fame-1.pdf" }
+  - { title: "F. Tilberg and H. W. Pfanz, Gettysburg base map of 1863 (NPS, 1958)", url: "https://irma.nps.gov/DataStore/DownloadFile/472812" }
+  - { title: "E. A. Campbell, The 1863 landscape of Gettysburg (NPS, 2004)", url: "https://irma.nps.gov/DataStore/DownloadFile/472822" }
+  - { title: "Cultural landscape inventory, Pickett's Charge battlefield (NPS)", url: "https://www.npshistory.com/publications/gett/cli-picketts-charge-battlefield.pdf" }
+  - { title: "Gettysburg National Military Park GIS: the 1863 woods, orchards, fences, streets and roads (NPS)" }
+  - { title: "Stone Sentinels: strengths and casualties", url: "https://gettysburg.stonesentinels.com/battle-of-gettysburg-facts" }
+  - { title: "American Battlefield Trust, Gettysburg", url: "https://www.battlefields.org/learn/civil-war/battles/gettysburg" }
+  - { title: "Wikipedia, Battle of Gettysburg (and the first day, second day, Pickett's Charge and Little Round Top)", url: "https://en.wikipedia.org/wiki/Battle_of_Gettysburg" }
+  - { title: "C. Tracey, 'The thunder seemed tame': weather at the battle of Gettysburg (Emerging Civil War, 2023)", url: "https://emergingcivilwar.com/2023/02/22/the-thunder-seemed-tame-weather-at-the-battle-of-gettysburg/" }
+  - { title: "Elevation: Copernicus GLO-30 (ESA) and USGS 3DEP; today's roads, streams and modern works: OpenStreetMap contributors (ODbL)" }
