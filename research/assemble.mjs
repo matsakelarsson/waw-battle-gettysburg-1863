@@ -3,7 +3,7 @@
 // streams and town of the park's GIS; topography.md 3-9) and the units from
 // units.mjs, put before the people.
 // Needs downloads/ (fetch.sh) and the elevation tile in .terrain-cache/.
-//   node research/assemble.mjs && node research/check.mjs
+//   node research/assemble.mjs && npm run tracks   (research/check-allow.txt)
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';

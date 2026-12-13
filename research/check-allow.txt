@@ -1,0 +1,10 @@
+# Track-check findings the battle means (npm run tracks); one key per line.
+overlap cs-iverson × cs-rodes  # Rodes's other brigades go on over the ground where Iverson's brigade lies cut down, drawn where it was destroyed (A8; Rodes, OR 27.2, pp. 553–554)
+overlap cs-robertson × cs-anderson-benning  # Benning's Georgians come in on Robertson's Texans at Devil's Den and take Houck's Ridge with them (B6)
+overlap cs-anderson-benning × cs-kershaw-semmes  # Anderson's, Semmes's and Kershaw's brigades go through the Wheatfield "with units jumbled up together" (B8; Wikipedia, "second day")
+overlap cs-davis × cs-pender-l  # Trimble's second line comes up into Pettigrew's as it breaks at the Emmitsburg road, and they go back together (C4, C5; the front closes up, forces.md 6.9)
+overlap us-caldwell × us-ayres  # Ayres's regulars follow Caldwell's brigades into the Wheatfield as they are fought out (B8; Sykes, OR 27.1, p. 593)
+overlap us-caldwell × us-art-mcgilvery  # Caldwell's broken brigades fall back to the ridge through McGilvery's guns along Plum Run (B8, B10)
+overlap us-willard × us-humphreys  # Willard goes forward against Barksdale over the ground Humphreys's division is falling back across (B9, B10)
+overlap us-gibbon × us-humphreys  # Humphreys's division falls back to the ridge through the II Corps line and forms behind it (B10)
+overlap us-webb × us-cushing  # Cushing's last guns are run down to the wall among the Philadelphia Brigade (C5)
