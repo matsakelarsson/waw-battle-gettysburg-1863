@@ -74,4 +74,4 @@ work. `npm install`, `npm test`, `npm run build`, `node tools/serve.mjs`.
 `battle.yaml` is made from `research/battle.in.yaml` and `research/units.mjs`
 by `node research/assemble.mjs` (research/README.md): edit those, not it.
 
-GPL-3.0 (LICENSE).
+GPL-3.0 (LICENSE), with the attribution terms in NOTICE.md.
